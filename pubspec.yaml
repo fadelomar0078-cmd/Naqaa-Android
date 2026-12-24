@@ -15,10 +15,10 @@ dependencies:
   flutter_onnxruntime: ^1.10.0
   fftea: ^1.5.0
   ffmpeg_kit_flutter_new_full: 4.0.0
-  record: ^5.2.0
+  record: ^6.2.1
   file_picker: ^8.1.4
   audioplayers: ^6.1.0
-  share_plus: ^10.1.4
+  share_plus: ^13.0.0
   permission_handler: ^11.3.1
   shared_preferences: ^2.3.0
   path_provider: ^2.1.4

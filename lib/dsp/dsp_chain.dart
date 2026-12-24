@@ -104,14 +104,14 @@ class BroadcastChain {
 
   final int sampleRate;
 
-  late final Biquad _hpf75 = BiquadDesigner.highPass(sampleRate, 75);
-  late final Biquad _deessLp = BiquadDesigner.lowPass(sampleRate, 5500);
-  late final Biquad _deessHp = BiquadDesigner.highPass(sampleRate, 5500);
+  late final Biquad _hpf75 = BiquadDesigner.highPass(sampleRate.toDouble(), 75);
+  late final Biquad _deessLp = BiquadDesigner.lowPass(sampleRate.toDouble(), 5500);
+  late final Biquad _deessHp = BiquadDesigner.highPass(sampleRate.toDouble(), 5500);
   late final Biquad _presence =
-      BiquadDesigner.peaking(sampleRate, 3500, 2.0, 0.9);
+      BiquadDesigner.peaking(sampleRate.toDouble(), 3500, 2.0, 0.9);
   // K-weighting (ITU-R BS.1770 approximation)
-  late final Biquad _kHp = BiquadDesigner.highPass(sampleRate, 38);
-  late final Biquad _kShelf = BiquadDesigner.highShelf(sampleRate, 1500, 4.0);
+  late final Biquad _kHp = BiquadDesigner.highPass(sampleRate.toDouble(), 38);
+  late final Biquad _kShelf = BiquadDesigner.highShelf(sampleRate.toDouble(), 1500, 4.0);
 
   /// De-esser state
   double _deessEnv = 0;
@@ -120,7 +120,7 @@ class BroadcastChain {
   void process(Float32List data) {
     _deessEnv = 0;
     // 1) 75 Hz high-pass (two cascaded biquads for steeper rumble cut)
-    final hpf2 = BiquadDesigner.highPass(sampleRate, 75);
+    final hpf2 = BiquadDesigner.highPass(sampleRate.toDouble(), 75);
     for (var i = 0; i < data.length; i++) {
       data[i] = _hpf75.process(hpf2.process(data[i]).toDouble());
     }
@@ -130,7 +130,7 @@ class BroadcastChain {
 
     // 3) Gentle presence boost
     for (var i = 0; i < data.length; i++) {
-      data[i] = _presence.process(data[i]).toFloat();
+      data[i] = _presence.process(data[i]);
     }
 
     // 4) Loudness normalize to -16 LUFS
@@ -141,12 +141,12 @@ class BroadcastChain {
       final ramp = (sampleRate * 0.05).round();
       for (var i = 0; i < data.length; i++) {
         final t = ramp > 0 ? math.min(1.0, i / ramp) : 1.0;
-        data[i] = (data[i] * (1 + (g - 1) * t)).toFloat();
+        data[i] = data[i] * (1 + (g - 1) * t);
       }
     }
 
     // 5) True-peak-ish limiter at -1.0 dBTP
-    _limit(data, math.pow(10.0, -1.0 / 20.0));
+    _limit(data, math.pow(10.0, -1.0 / 20.0).toDouble());
   }
 
   // ------------------------------------------------------------------
@@ -172,7 +172,7 @@ class BroadcastChain {
         red = math.min(maxReductionDb, 20 * math.log(over) / math.ln10);
       }
       final gr = math.pow(10.0, -red / 20.0);
-      data[i] = (lo + hi * gr).toFloat();
+      data[i] = lo + hi * gr;
     }
     _deessEnv = env;
   }
@@ -233,7 +233,7 @@ class BroadcastChain {
       } else {
         gain += (target - gain) * (1 - release);
       }
-      data[i] = (data[i] * gain).toFloat();
+      data[i] = data[i] * gain;
     }
   }
 }

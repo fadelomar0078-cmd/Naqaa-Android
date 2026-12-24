@@ -190,11 +190,11 @@ class _StudioScreenState extends State<StudioScreen> {
         artist: 'Misurata Local Radio (FM 99.9)',
         comment: 'Cleaned with Naqaa - Misurata Local Radio');
     if (!mp3) return wav.path;
-    final mp3 = await MediaService.instance.encodeMp3(wav.path, '$base.mp3',
+    final mp3File = await MediaService.instance.encodeMp3(wav.path, '$base.mp3',
         bitrateKbps: _mp3Kbps,
         artist: 'Misurata Local Radio (FM 99.9)',
         comment: 'Cleaned with Naqaa - Misurata Local Radio');
-    return mp3.path;
+    return mp3File.path;
   }
 
   Future<void> _share() async {
@@ -213,7 +213,7 @@ class _StudioScreenState extends State<StudioScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.info_outline),
-            onPressed: () => showAboutDialog(context),
+            onPressed: () => showNaqaaAboutDialog(context),
           ),
         ],
       ),
@@ -273,7 +273,7 @@ class _StudioScreenState extends State<StudioScreen> {
               Wrap(
                 spacing: 8,
                 children: [
-                  for (final pr in S.presets)
+                  for (final pr in S.presetList)
                     ActionChip(
                       label: Text(s.isAr ? pr.ar : pr.en),
                       onPressed: () =>

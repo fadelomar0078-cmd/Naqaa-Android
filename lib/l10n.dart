@@ -46,7 +46,7 @@ class S {
   String get offline =>
       isAr ? 'يعمل بدون إنترنت — كل المعالجة على الجهاز' : 'Fully offline — on-device processing';
 
-  static const presets = <({String ar, String en, double atten})>[
+  static const presetList = <({String ar, String en, double atten})>[
     (ar: 'تقرير ميداني', en: 'Field Report', atten: 18),
     (ar: 'مقابلة', en: 'Interview', atten: 14),
     (ar: 'بودكاست', en: 'Podcast', atten: 12),

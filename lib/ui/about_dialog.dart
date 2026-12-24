@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n.dart';
 
-Future<void> showAboutDialog(BuildContext context) {
+Future<void> showNaqaaAboutDialog(BuildContext context) {
   final s = S.of(context);
   return showDialog(
     context: context,

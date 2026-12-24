@@ -52,7 +52,6 @@ class DfEngine {
   late Float32List _unitNormState; // nDf, init linspace(0.001,0.0001)
 
   final Float64x2List _fftBuf = Float64x2List(nFft);
-  Float64List? _ifftOut;
 
   Future<void> init() async {
     if (_ready) return;
@@ -152,8 +151,8 @@ class DfEngine {
     _fft.inPlaceFft(_fftBuf);
     final base = slot * nBins;
     for (var k = 0; k < nBins; k++) {
-      specRe[base + k] = (_fftBuf[k].x * wnorm).toFloat();
-      specIm[base + k] = (_fftBuf[k].y * wnorm).toFloat();
+      specRe[base + k] = _fftBuf[k].x * wnorm;
+      specIm[base + k] = _fftBuf[k].y * wnorm;
     }
   }
 
@@ -170,13 +169,12 @@ class DfEngine {
     }
     _fftBuf[nBins - 1] = Float64x2(specRe[fb + nBins - 1].toDouble(), 0);
 
-    _ifftOut = _fft.realInverseFft(_fftBuf.sublist(0));
+    final ifft = _fft.realInverseFft(_fftBuf.sublist(0));
     for (var i = 0; i < hop; i++) {
-      out[outOff + i] =
-          (_ifftOut[i] * _window[i] + _synthesisMem[i]).toFloat();
+      out[outOff + i] = ifft[i] * _window[i] + _synthesisMem[i];
     }
     for (var i = 0; i < hop; i++) {
-      _synthesisMem[i] = (_ifftOut[hop + i] * _window[hop + i]).toFloat();
+      _synthesisMem[i] = ifft[hop + i] * _window[hop + i];
     }
   }
 
@@ -205,7 +203,7 @@ class DfEngine {
         final s = _erbNormState[b];
         final ns = v * (1 - alpha) + s * alpha;
         _erbNormState[b] = ns;
-        featErb[slot * nErb + b] = ((v - ns) / 40.0).toFloat();
+        featErb[slot * nErb + b] = (v - ns) / 40.0;
       }
       for (var f = 0; f < nDf; f++) {
         final idx = sbase + f;
@@ -215,8 +213,8 @@ class DfEngine {
         final ns = mag * (1 - alpha) + s * alpha;
         _unitNormState[f] = ns;
         final g = 1.0 / math.sqrt(ns);
-        featSpec[slot * nDf * 2 + f] = (specRe[idx] * g).toFloat();
-        featSpec[slot * nDf * 2 + nDf + f] = (specIm[idx] * g).toFloat();
+        featSpec[slot * nDf * 2 + f] = specRe[idx] * g;
+        featSpec[slot * nDf * 2 + nDf + f] = specIm[idx] * g;
       }
     }
   }
@@ -349,15 +347,15 @@ class DfEngine {
           re += xr * cr - xi * cim;
           im += xr * cim + xi * cr;
         }
-        enhRe[obase + f] = (re * wet + specAt(t, f, false) * lim).toFloat();
-        enhIm[obase + f] = (im * wet + specAt(t, f, true) * lim).toFloat();
+        enhRe[obase + f] = re * wet + specAt(t, f, false) * lim;
+        enhIm[obase + f] = im * wet + specAt(t, f, true) * lim;
       }
       // ERB mask on bins [nDf, nBins)
       for (var f = nDf; f < nBins; f++) {
         final g = m[mBase + _binToErb[f]];
         final gg = g * wet + lim;
-        enhRe[obase + f] = (specAt(t, f, false) * gg).toFloat();
-        enhIm[obase + f] = (specAt(t, f, true) * gg).toFloat();
+        enhRe[obase + f] = specAt(t, f, false) * gg;
+        enhIm[obase + f] = specAt(t, f, true) * gg;
       }
     }
   }

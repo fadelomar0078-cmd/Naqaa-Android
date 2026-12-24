@@ -59,7 +59,7 @@ class _RecorderScreenState extends State<RecorderScreen> {
     _chunks.clear();
     _totalSamples = 0;
     _result = null;
-    _sub = _recorder.start().listen((bytes) {
+    _sub = (await _recorder.start()).listen((bytes) {
       if (_paused) return;
       final pcm = NaqaaRecorder.pcm16ToFloat(bytes);
       _chunks.add(pcm);

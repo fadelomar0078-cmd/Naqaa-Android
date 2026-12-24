@@ -133,17 +133,6 @@ class MediaService {
     }
     return File(outPath);
   }
-
-  /// Probe duration (seconds) of an input file via ffprobe.
-  Future<double> probeDuration(String inputPath) async {
-    final session = await FFprobeKit.executeAsync(
-        '-v error -show_entries format=duration -of csv=p=0 "$inputPath"');
-    final out = await session.getOutput();
-    final rc = await session.getReturnCode();
-    final text = out?.trim() ?? '';
-    final v = double.tryParse(text) ?? 0;
-    return v;
-  }
 }
 
 /// Live microphone recorder producing 48 kHz mono PCM16 chunks.
@@ -154,8 +143,8 @@ class NaqaaRecorder {
 
   bool get isRecording => _recording;
 
-  Stream<Uint8List> start() {
-    _stream = _recorder.startStream(const RecordConfig(
+  Future<Stream<Uint8List>> start() async {
+    _stream = await _recorder.startStream(const RecordConfig(
       encoder: AudioEncoder.pcm16bits,
       sampleRate: 48000,
       numChannels: 1,

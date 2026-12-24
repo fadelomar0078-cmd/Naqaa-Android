@@ -62,7 +62,7 @@ class _NaqaaAppState extends State<NaqaaApp> {
             brightness: Brightness.light,
           ),
           appBarTheme: const AppBarTheme(
-            backgroundColor: navy,
+            backgroundColor: Color(0xFF26323F),
             foregroundColor: Colors.white,
             centerTitle: true,
           ),
