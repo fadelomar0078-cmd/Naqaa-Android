@@ -1,0 +1,68 @@
+name: Build Naqaa APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Flutter version
+        run: flutter --version
+
+      - name: Scaffold Android platform
+        run: flutter create --platforms=android --org com.naqaa --project-name naqaa .
+
+      - name: Restore pubspec.yaml (create may overwrite it)
+        run: git checkout HEAD -- pubspec.yaml
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Generate launcher icons
+        run: dart run flutter_launcher_icons
+
+      - name: Patch AndroidManifest (label, permissions)
+        run: |
+          python3 - <<'EOF'
+          import re
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p, encoding='utf-8').read()
+          s = s.replace('android:label="naqaa"', 'android:label="نقاء"')
+          perms = '''
+              <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+              <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+              <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+              <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
+              <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+              <uses-feature android:name="android.hardware.usb.host" android:required="false"/>
+              <uses-feature android:name="android.hardware.microphone" android:required="true"/>
+          '''
+          s = s.replace('<application', perms + '        <application', 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print(s)
+          EOF
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Rename APK
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk Naqaa.apk
+          ls -lh Naqaa.apk
+
+      - name: Upload Naqaa.apk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Naqaa.apk
+          path: Naqaa.apk
+          retention-days: 30

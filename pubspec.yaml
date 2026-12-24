@@ -1,0 +1,52 @@
+name: naqaa
+description: "نقاء - تنظيف صوتي بمعايير البث الإذاعي | Misurata Local Radio FM 99.9"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_onnxruntime: ^1.10.0
+  fftea: ^1.5.0
+  ffmpeg_kit_flutter_new_full: 4.0.0
+  record: ^5.2.0
+  file_picker: ^8.1.4
+  audioplayers: ^6.1.0
+  share_plus: ^10.1.4
+  permission_handler: ^11.3.1
+  shared_preferences: ^2.3.0
+  path_provider: ^2.1.4
+  path: ^1.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/branding/
+    - assets/models/
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/branding/ic_launcher.png"
+  adaptive_icon_background: "#26323F"
+  adaptive_icon_foreground: "assets/branding/ic_launcher_foreground.png"
+  min_sdk_android: 21

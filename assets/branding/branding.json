@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "app_name_ar": "نقاء",
+  "app_name_en": "Naqaa",
+  "station_name_ar": "إذاعة مصراتة المحلية",
+  "station_name_en": "Misurata Local Radio",
+  "frequency": "FM 99.9",
+  "developer_ar": "المهندس فضل الله أبوشعالة",
+  "developer_en": "Eng. Fadlallah Abushaala",
+  "developer_credit_ar": "إعداد وتطوير: المهندس فضل الله أبوشعالة",
+  "developer_credit_en": "Prepared and developed by Eng. Fadlallah Abushaala",
+  "tagline_ar": "نقاء صوتي بمعايير البث الإذاعي",
+  "tagline_en": "Broadcast-Grade Audio Clarity",
+  "window_title": "نقاء | إذاعة مصراتة المحلية (FM 99.9)",
+  "header_title": "نقاء - إذاعة مصراتة المحلية",
+  "installer_name": "نقاء - إذاعة مصراتة المحلية",
+  "about_ar": "نقاء ينظّف تسجيلات الصوت البشري ويُخرج صوتاً بجودة البث الإذاعي، مع الحفاظ على طبيعة الصوت.",
+  "about_en": "Naqaa cleans human speech recordings and delivers broadcast-grade voice while preserving a natural timbre.",
+  "copyright_ar": "© {year} إذاعة مصراتة المحلية",
+  "copyright_en": "© {year} Misurata Local Radio",
+  "metadata_artist": "Misurata Local Radio (FM 99.9)",
+  "metadata_comment": "Cleaned with Naqaa - Misurata Local Radio",
+  "fonts": {
+    "arabic_family": "Cairo",
+    "arabic_file": "assets/fonts/Cairo-Regular.ttf",
+    "english_family": "Segoe UI"
+  },
+  "theme": {
+    "accent": "#F39C12",
+    "accent_deep": "#E67E22",
+    "navy": "#26323F",
+    "white": "#FFFFFF",
+    "source": "canonical",
+    "canonical": {
+      "accent": "#F39C12",
+      "accent_deep": "#E67E22",
+      "navy": "#26323F",
+      "white": "#FFFFFF"
+    },
+    "extracted": {
+      "accent": "#F39D27",
+      "accent_deep": "#C7801F",
+      "navy": "#2A3845",
+      "white": "#FFFFFF"
+    }
+  }
+}
