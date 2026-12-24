@@ -76,9 +76,8 @@ class _StudioScreenState extends State<StudioScreen> {
   }
 
   Future<void> _pickFile() async {
-    final res = await FilePicker.platform
-        .pickFiles(type: FileType.audio, withData: false);
-    final path = res?.files.single.path;
+    final file = await FilePicker.pickFile(type: FileType.audio);
+    final path = file?.path ?? file?.uri.toString();
     if (path == null) return;
     setState(() {
       _processing = true;
